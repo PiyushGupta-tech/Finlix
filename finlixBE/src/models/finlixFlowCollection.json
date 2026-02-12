@@ -1,0 +1,513 @@
+{
+  "info": {
+    "name": "Finlix Practice Trading",
+    "_postman_id": "b08f91ed-65a3-4ef6-b1d2-0582d1c9377e",
+    "description": "Complete flow for offline challenge purchase, practice trading, reporting, and withdrawals.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"test.user@example.com\",\n  \"password\": \"Test123456!\",\n  \"phoneNumber\": \"9876543210\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/v1/auth/register",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "v1", "auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "Login User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();",
+                  "pm.collectionVariables.set('userToken', response.data.token);",
+                  "pm.collectionVariables.set('userId', response.data.user._id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"test.user@example.com\",\n  \"password\": \"Test123456!\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/v1/auth/login",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "v1", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Login Admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();",
+                  "pm.collectionVariables.set('adminToken', response.data.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"AdminPassword123!\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/v1/auth/login",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "v1", "auth", "login"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Challenge Catalog (Admin)",
+      "item": [
+        {
+          "name": "Create Challenge",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Starter Challenge\",\n  \"description\": \"Practice with 100k coins.\",\n  \"accountSize\": 100000,\n  \"challengeCost\": 5000,\n  \"phase1Target\": 10,\n  \"phase2Target\": 8,\n  \"dailyDrawdown\": 3,\n  \"maxDrawdown\": 6\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/v1/challenges",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "v1", "challenges"]
+            }
+          }
+        },
+        {
+          "name": "List Challenges",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/v1/challenges",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "v1", "challenges"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Challenge Purchase Flow",
+      "item": [
+        {
+          "name": "User Requests Challenge Purchase",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();",
+                  "pm.collectionVariables.set('participationId', response.data.participationId || response.data.participation._id);",
+                  "pm.collectionVariables.set('paymentId', response.data.paymentId);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{userToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"transactionId\": \"OFFLINE-TXN-001\",\n  \"amount\": 5000,\n  \"notes\": \"Paid via bank transfer\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/v1/challenge-participations/purchase",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "v1", "challenge-participations", "purchase"]
+            }
+          }
+        },
+        {
+          "name": "Admin Lists Pending Purchases",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/v1/challenge-participations/pending",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "v1", "challenge-participations", "pending"]
+            }
+          }
+        },
+        {
+          "name": "Admin Approves Purchase",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"notes\": \"Payment verified.\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/v1/challenge-participations/{{participationId}}/approve",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "v1", "challenge-participations", "{{participationId}}", "approve"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Trading",
+      "item": [
+        {
+          "name": "Execute Market Buy Trade",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{userToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"challengeParticipationId\": \"{{participationId}}\",\n  \"marketType\": \"Equity\",\n  \"stockSymbol\": \"RELIANCE\",\n  \"quantity\": 10,\n  \"orderType\": \"Market\",\n  \"side\": \"Buy\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/v1/trades/execute",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "v1", "trades", "execute"]
+            }
+          }
+        },
+        {
+          "name": "Execute Limit Sell Trade",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();",
+                  "pm.collectionVariables.set('limitTradeStatus', response.data.status);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{userToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"challengeParticipationId\": \"{{participationId}}\",\n  \"marketType\": \"Equity\",\n  \"stockSymbol\": \"RELIANCE\",\n  \"quantity\": 10,\n  \"orderType\": \"Limit\",\n  \"side\": \"Sell\",\n  \"limitPrice\": 2600\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/v1/trades/execute",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "v1", "trades", "execute"]
+            }
+          }
+        },
+        {
+          "name": "Cancel Pending Limit Order",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{userToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"User requested cancellation\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/v1/trades/{{tradeId}}/cancel",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "v1", "trades", "{{tradeId}}", "cancel"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Analytics & Reporting",
+      "item": [
+        {
+          "name": "My Challenge Summary",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{userToken}}" }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/v1/challenge-participations/my?status=active",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "v1", "challenge-participations", "my"],
+              "query": [
+                { "key": "status", "value": "active" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "My Holdings",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{userToken}}" }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/v1/challenge-participations/my/holdings",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "v1", "challenge-participations", "my", "holdings"]
+            }
+          }
+        },
+        {
+          "name": "Admin View Activity Logs",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/v1/activity-logs",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "v1", "activity-logs"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Withdrawals",
+      "item": [
+        {
+          "name": "Request Withdrawal",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();",
+                  "pm.collectionVariables.set('withdrawalId', response.data._id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{userToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"challengeParticipationId\": \"{{participationId}}\",\n  \"amount\": 1000,\n  \"bankDetails\": {\n    \"accountNumber\": \"123456789012\",\n    \"ifscCode\": \"SBIN0001234\",\n    \"accountHolderName\": \"Test User\"\n  },\n  \"notes\": \"Requesting withdrawal of profit\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/v1/withdrawals",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "v1", "withdrawals"]
+            }
+          }
+        },
+        {
+          "name": "Admin Pending Withdrawals",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/v1/withdrawals/pending",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "v1", "withdrawals", "pending"]
+            }
+          }
+        },
+        {
+          "name": "Admin Approve Withdrawal",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"transactionId\": \"OFFLINE-REF-001\",\n  \"notes\": \"Approved for offline transfer\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/v1/withdrawals/{{withdrawalId}}/approve",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "v1", "withdrawals", "{{withdrawalId}}", "approve"]
+            }
+          }
+        },
+        {
+          "name": "Admin Complete Withdrawal",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"transactionId\": \"OFFLINE-REF-001\",\n  \"notes\": \"Transfer processed\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/v1/withdrawals/{{withdrawalId}}/complete",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "v1", "withdrawals", "{{withdrawalId}}", "complete"]
+            }
+          }
+        },
+        {
+          "name": "Admin Reject Withdrawal (Optional)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Insufficient documentation\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/v1/withdrawals/{{withdrawalId}}/reject",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "v1", "withdrawals", "{{withdrawalId}}", "reject"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Utility",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:3000/api/v1/health",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "v1", "health"]
+            }
+          }
+        },
+        {
+          "name": "Activity Logs (Filtered by Participation)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/v1/activity-logs?entityType=challenge_participation",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "v1", "activity-logs"],
+              "query": [
+                { "key": "entityType", "value": "challenge_participation" }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "challengeId",
+      "value": ""
+    },
+    {
+      "key": "tradeId",
+      "value": ""
+    }
+  ]
+}

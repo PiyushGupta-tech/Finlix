@@ -1,0 +1,238 @@
+{
+  "info": {
+    "name": "Finlix Target & StopLoss API",
+    "description": "API collection for Target and StopLoss feature supporting Equity, Options, and Futures",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Equity BNSL Buy with Target & StopLoss",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"challengeParticipationId\": \"{{challengeParticipationId}}\",\n  \"marketType\": \"Equity\",\n  \"stockSymbol\": \"RELIANCE\",\n  \"quantity\": 10,\n  \"orderType\": \"Market\",\n  \"side\": \"Buy\",\n  \"boughtAtPrice\": 2500.50,\n  \"token\": \"2885\",\n  \"target\": 2600.00,\n  \"stopLoss\": 2400.00,\n  \"authToken\": \"{{angelOneAuthToken}}\",\n  \"refreshToken\": \"{{angelOneRefreshToken}}\",\n  \"clientCode\": \"{{angelOneClientCode}}\",\n  \"feedToken\": \"{{angelOneFeedToken}}\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/trades/execute",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "trades", "execute"]
+        },
+        "description": "Execute an Equity buy order with target and stopLoss. When target (₹2600) is hit, a sell order will be executed automatically. When stopLoss (₹2400) is hit, a sell order will be executed to limit losses."
+      }
+    },
+    {
+      "name": "Equity SNBL Sell with Target & StopLoss",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"challengeParticipationId\": \"{{challengeParticipationId}}\",\n  \"marketType\": \"Equity\",\n  \"stockSymbol\": \"RELIANCE\",\n  \"quantity\": 10,\n  \"orderType\": \"Market\",\n  \"side\": \"Sell\",\n  \"soldAtPrice\": 2500.50,\n  \"entryPrice\": 2400.00,\n  \"token\": \"2885\",\n  \"target\": 2400.00,\n  \"stopLoss\": 2600.00,\n  \"authToken\": \"{{angelOneAuthToken}}\",\n  \"refreshToken\": \"{{angelOneRefreshToken}}\",\n  \"clientCode\": \"{{angelOneClientCode}}\",\n  \"feedToken\": \"{{angelOneFeedToken}}\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/trades/execute",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "trades", "execute"]
+        },
+        "description": "Execute an Equity sell order with target and stopLoss. When target (₹2400) is hit, a buy order will be executed automatically to close the short position. When stopLoss (₹2600) is hit, a buy order will be executed to limit losses."
+      }
+    },
+    {
+      "name": "Options BNSL Buy with Target & StopLoss",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"challengeParticipationId\": \"{{challengeParticipationId}}\",\n  \"marketType\": \"Options\",\n  \"stockSymbol\": \"NIFTY\",\n  \"quantity\": 50,\n  \"orderType\": \"Market\",\n  \"side\": \"Buy\",\n  \"boughtAtPrice\": 100.50,\n  \"token\": \"26000\",\n  \"target\": 110.00,\n  \"stopLoss\": 95.00,\n  \"authToken\": \"{{angelOneAuthToken}}\",\n  \"refreshToken\": \"{{angelOneRefreshToken}}\",\n  \"clientCode\": \"{{angelOneClientCode}}\",\n  \"feedToken\": \"{{angelOneFeedToken}}\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/trades/execute",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "trades", "execute"]
+        },
+        "description": "Execute an Options buy order with target and stopLoss. When target (₹110) is hit, a sell order will be executed automatically. When stopLoss (₹95) is hit, a sell order will be executed to limit losses. Uses NFO exchange for price monitoring."
+      }
+    },
+    {
+      "name": "Options SNBL Sell with Target & StopLoss",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"challengeParticipationId\": \"{{challengeParticipationId}}\",\n  \"marketType\": \"Options\",\n  \"stockSymbol\": \"NIFTY\",\n  \"quantity\": 50,\n  \"orderType\": \"Market\",\n  \"side\": \"Sell\",\n  \"soldAtPrice\": 100.50,\n  \"entryPrice\": 95.00,\n  \"token\": \"26000\",\n  \"target\": 95.00,\n  \"stopLoss\": 110.00,\n  \"authToken\": \"{{angelOneAuthToken}}\",\n  \"refreshToken\": \"{{angelOneRefreshToken}}\",\n  \"clientCode\": \"{{angelOneClientCode}}\",\n  \"feedToken\": \"{{angelOneFeedToken}}\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/trades/execute",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "trades", "execute"]
+        },
+        "description": "Execute an Options sell order with target and stopLoss. When target (₹95) is hit, a buy order will be executed automatically to close the short position. When stopLoss (₹110) is hit, a buy order will be executed to limit losses. Uses NFO exchange for price monitoring."
+      }
+    },
+    {
+      "name": "Futures BNSL Buy with Target & StopLoss",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"challengeParticipationId\": \"{{challengeParticipationId}}\",\n  \"marketType\": \"Futures\",\n  \"stockSymbol\": \"NIFTY\",\n  \"quantity\": 50,\n  \"orderType\": \"Market\",\n  \"side\": \"Buy\",\n  \"boughtAtPrice\": 25000.00,\n  \"token\": \"26000\",\n  \"target\": 26000.00,\n  \"stopLoss\": 24000.00,\n  \"authToken\": \"{{angelOneAuthToken}}\",\n  \"refreshToken\": \"{{angelOneRefreshToken}}\",\n  \"clientCode\": \"{{angelOneClientCode}}\",\n  \"feedToken\": \"{{angelOneFeedToken}}\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/trades/execute",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "trades", "execute"]
+        },
+        "description": "Execute a Futures buy order with target and stopLoss. When target (₹26,000) is hit, a sell order will be executed automatically. When stopLoss (₹24,000) is hit, a sell order will be executed to limit losses. Uses NFO exchange for price monitoring."
+      }
+    },
+    {
+      "name": "Futures SNBL Sell with Target & StopLoss",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"challengeParticipationId\": \"{{challengeParticipationId}}\",\n  \"marketType\": \"Futures\",\n  \"stockSymbol\": \"NIFTY\",\n  \"quantity\": 50,\n  \"orderType\": \"Market\",\n  \"side\": \"Sell\",\n  \"soldAtPrice\": 25000.00,\n  \"entryPrice\": 24000.00,\n  \"token\": \"26000\",\n  \"target\": 24000.00,\n  \"stopLoss\": 26000.00,\n  \"authToken\": \"{{angelOneAuthToken}}\",\n  \"refreshToken\": \"{{angelOneRefreshToken}}\",\n  \"clientCode\": \"{{angelOneClientCode}}\",\n  \"feedToken\": \"{{angelOneFeedToken}}\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/trades/execute",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "trades", "execute"]
+        },
+        "description": "Execute a Futures sell order with target and stopLoss. When target (₹24,000) is hit, a buy order will be executed automatically to close the short position. When stopLoss (₹26,000) is hit, a buy order will be executed to limit losses. Uses NFO exchange for price monitoring."
+      }
+    },
+    {
+      "name": "Limit Order with Target & StopLoss",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"challengeParticipationId\": \"{{challengeParticipationId}}\",\n  \"marketType\": \"Equity\",\n  \"stockSymbol\": \"RELIANCE\",\n  \"quantity\": 10,\n  \"orderType\": \"Limit\",\n  \"side\": \"Buy\",\n  \"boughtAtPrice\": 2500.50,\n  \"limitPrice\": 2490.00,\n  \"token\": \"2885\",\n  \"target\": 2600.00,\n  \"stopLoss\": 2400.00,\n  \"authToken\": \"{{angelOneAuthToken}}\",\n  \"refreshToken\": \"{{angelOneRefreshToken}}\",\n  \"clientCode\": \"{{angelOneClientCode}}\",\n  \"feedToken\": \"{{angelOneFeedToken}}\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/trades/execute",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "trades", "execute"]
+        },
+        "description": "Execute a Limit buy order with target and stopLoss. The order will be filled when price reaches limitPrice (₹2490), and then target/stopLoss monitoring will begin."
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "authToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "challengeParticipationId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "angelOneAuthToken",
+      "value": "",
+      "type": "string",
+      "description": "AngelOne access token (JWT)"
+    },
+    {
+      "key": "angelOneRefreshToken",
+      "value": "",
+      "type": "string",
+      "description": "AngelOne refresh token"
+    },
+    {
+      "key": "angelOneClientCode",
+      "value": "",
+      "type": "string",
+      "description": "AngelOne client code"
+    },
+    {
+      "key": "angelOneFeedToken",
+      "value": "",
+      "type": "string",
+      "description": "AngelOne feed token"
+    }
+  ]
+}
+
+
+
+
+
+

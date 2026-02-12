@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebSocket Backend Test</title>
+    <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #1a1a1a;
+            color: #e0e0e0;
+        }
+        h1 {
+            color: #4CAF50;
+            border-bottom: 2px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+        .container {
+            background: #2a2a2a;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .form-group {
+            margin: 15px 0;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #b0b0b0;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #444;
+            border-radius: 4px;
+            background: #1a1a1a;
+            color: #e0e0e0;
+            font-size: 14px;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        button:disabled {
+            background: #666;
+            cursor: not-allowed;
+        }
+        button.danger {
+            background: #f44336;
+        }
+        button.danger:hover {
+            background: #da190b;
+        }
+        #output {
+            background: #1a1a1a;
+            border: 1px solid #444;
+            border-radius: 4px;
+            padding: 15px;
+            max-height: 500px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            margin-top: 20px;
+        }
+        .log {
+            margin: 5px 0;
+            padding: 5px;
+            border-left: 3px solid #444;
+            padding-left: 10px;
+        }
+        .log.success {
+            border-left-color: #4CAF50;
+            color: #4CAF50;
+        }
+        .log.error {
+            border-left-color: #f44336;
+            color: #f44336;
+        }
+        .log.info {
+            border-left-color: #2196F3;
+            color: #2196F3;
+        }
+        .log.warning {
+            border-left-color: #ff9800;
+            color: #ff9800;
+        }
+        .status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 4px;
+            margin: 5px;
+            font-weight: bold;
+        }
+        .status.connected {
+            background: #4CAF50;
+            color: white;
+        }
+        .status.disconnected {
+            background: #f44336;
+            color: white;
+        }
+        .status.connecting {
+            background: #ff9800;
+            color: white;
+        }
+        .test-results {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin: 20px 0;
+        }
+        .test-item {
+            background: #1a1a1a;
+            padding: 15px;
+            border-radius: 4px;
+            border: 1px solid #444;
+        }
+        .test-item.pass {
+            border-color: #4CAF50;
+        }
+        .test-item.fail {
+            border-color: #f44336;
+        }
+        .test-item.pending {
+            border-color: #ff9800;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔌 WebSocket Backend Test Tool</h1>
+    
+    <div class="container">
+        <div class="form-group">
+            <label for="backendUrl">Backend URL:</label>
+            <input type="text" id="backendUrl" value="https://finlixcapital.com" placeholder="https://finlixcapital.com">
+        </div>
+        
+        <div class="form-group">
+            <label for="userId">User ID:</label>
+            <input type="text" id="userId" value="test-user-id" placeholder="test-user-id">
+        </div>
+        
+        <div class="form-group">
+            <label for="testToken">Test Token (for subscription):</label>
+            <input type="text" id="testToken" value="26000" placeholder="26000 (RELIANCE)">
+        </div>
+        
+        <div>
+            <button id="connectBtn" onclick="connect()">Connect</button>
+            <button id="disconnectBtn" onclick="disconnect()" disabled>Disconnect</button>
+            <button onclick="clearLog()">Clear Log</button>
+            <button class="danger" onclick="testHealth()">Test Backend Health</button>
+        </div>
+        
+        <div style="margin-top: 20px;">
+            <strong>Status:</strong>
+            <span id="status" class="status disconnected">Disconnected</span>
+        </div>
+    </div>
+    
+    <div class="container">
+        <h3>Test Results</h3>
+        <div class="test-results">
+            <div id="test-connection" class="test-item pending">
+                <strong>Connection</strong><br>
+                <span id="test-connection-status">Pending</span>
+            </div>
+            <div id="test-auth" class="test-item pending">
+                <strong>Authentication</strong><br>
+                <span id="test-auth-status">Pending</span>
+            </div>
+            <div id="test-subscribe" class="test-item pending">
+                <strong>Subscription</strong><br>
+                <span id="test-subscribe-status">Pending</span>
+            </div>
+            <div id="test-data" class="test-item pending">
+                <strong>Market Data</strong><br>
+                <span id="test-data-status">Pending</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <h3>Log Output</h3>
+        <div id="output"></div>
+    </div>
+
+    <script>
+        let socket = null;
+        const testResults = {
+            connection: false,
+            authentication: false,
+            subscription: false,
+            marketData: false
+        };
+
+        function log(message, type = 'info') {
+            const output = document.getElementById('output');
+            const logEntry = document.createElement('div');
+            logEntry.className = `log ${type}`;
+            logEntry.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            output.appendChild(logEntry);
+            output.scrollTop = output.scrollHeight;
+            console.log(message);
+        }
+
+        function clearLog() {
+            document.getElementById('output').innerHTML = '';
+        }
+
+        function updateStatus(status, text) {
+            const statusEl = document.getElementById('status');
+            statusEl.className = `status ${status}`;
+            statusEl.textContent = text;
+        }
+
+        function updateTestResult(testName, passed, message) {
+            const testEl = document.getElementById(`test-${testName}`);
+            const statusEl = document.getElementById(`test-${testName}-status`);
+            
+            if (passed === null) {
+                testEl.className = 'test-item pending';
+                statusEl.textContent = message || 'Pending';
+            } else if (passed) {
+                testEl.className = 'test-item pass';
+                statusEl.textContent = message || '✅ PASS';
+            } else {
+                testEl.className = 'test-item fail';
+                statusEl.textContent = message || '❌ FAIL';
+            }
+        }
+
+        async function testHealth() {
+            const backendUrl = document.getElementById('backendUrl').value;
+            log('🔍 Testing backend health...', 'info');
+            
+            try {
+                // Try health endpoint
+                const healthUrl = `${backendUrl}/health`;
+                const response = await fetch(healthUrl, { 
+                    method: 'GET',
+                    signal: AbortSignal.timeout(5000)
+                });
+                
+                if (response.ok) {
+                    log('✅ Health endpoint accessible', 'success');
+                } else {
+                    log(`⚠️ Health endpoint returned ${response.status}`, 'warning');
+                }
+            } catch (e) {
+                log(`⚠️ Health endpoint not available: ${e.message}`, 'warning');
+            }
+            
+            // Try Socket.IO endpoint
+            try {
+                const socketUrl = `${backendUrl}/socket.io/?EIO=4&transport=polling`;
+                const response = await fetch(socketUrl, {
+                    method: 'GET',
+                    signal: AbortSignal.timeout(5000)
+                });
+                
+                if (response.status === 200 || response.status === 400) {
+                    log('✅ Socket.IO endpoint accessible', 'success');
+                } else {
+                    log(`❌ Socket.IO endpoint returned ${response.status}`, 'error');
+                }
+            } catch (e) {
+                log(`❌ Socket.IO endpoint not accessible: ${e.message}`, 'error');
+            }
+        }
+
+        function connect() {
+            const backendUrl = document.getElementById('backendUrl').value;
+            const userId = document.getElementById('userId').value;
+            const testToken = document.getElementById('testToken').value;
+            
+            // Reset test results
+            Object.keys(testResults).forEach(key => {
+                testResults[key] = false;
+                updateTestResult(key.replace(/([A-Z])/g, '-$1').toLowerCase(), null);
+            });
+            
+            log(`🔌 Connecting to: ${backendUrl}`, 'info');
+            updateStatus('connecting', 'Connecting...');
+            
+            document.getElementById('connectBtn').disabled = true;
+            document.getElementById('disconnectBtn').disabled = false;
+            
+            socket = io(backendUrl, {
+                path: '/socket.io',
+                transports: ['websocket', 'polling'],
+                timeout: 30000,
+                reconnection: false
+            });
+
+            socket.on('connect', () => {
+                testResults.connection = true;
+                updateTestResult('connection', true);
+                updateStatus('connected', 'Connected');
+                log(`✅ Connected! Socket ID: ${socket.id}`, 'success');
+                log(`📡 Transport: ${socket.io.engine?.transport?.name || 'unknown'}`, 'info');
+                
+                // Authenticate
+                log('🔐 Authenticating...', 'info');
+                socket.emit('authenticate', {
+                    userId: userId,
+                    tokens: null
+                });
+            });
+
+            socket.on('authenticated', (data) => {
+                testResults.authentication = true;
+                updateTestResult('auth', true);
+                log('✅ Authenticated!', 'success');
+                log(`   Response: ${JSON.stringify(data, null, 2)}`, 'info');
+                
+                // Subscribe
+                log(`📡 Subscribing to token ${testToken}...`, 'info');
+                socket.emit('subscribe', {
+                    token: testToken,
+                    exchange: 'NSE',
+                    mode: 3
+                });
+            });
+
+            socket.on('subscribed', (data) => {
+                testResults.subscription = true;
+                updateTestResult('subscribe', true);
+                log('✅ Subscribed!', 'success');
+                log(`   Response: ${JSON.stringify(data, null, 2)}`, 'info');
+                log('⏳ Waiting for market data updates...', 'info');
+            });
+
+            socket.on('market_data_update', (data) => {
+                testResults.marketData = true;
+                updateTestResult('data', true);
+                log('📊 Market Data Update!', 'success');
+                log(`   Token: ${data.token}, LTP: ${data.ltp}, Symbol: ${data.symbol || 'N/A'}`, 'info');
+                log(`   Full Data: ${JSON.stringify(data, null, 2)}`, 'info');
+            });
+
+            socket.on('connect_error', (error) => {
+                updateTestResult('connection', false);
+                updateStatus('disconnected', 'Connection Failed');
+                log(`❌ Connection Error: ${error.message}`, 'error');
+                document.getElementById('connectBtn').disabled = false;
+                document.getElementById('disconnectBtn').disabled = true;
+            });
+
+            socket.on('error', (error) => {
+                log(`❌ Error: ${JSON.stringify(error, null, 2)}`, 'error');
+            });
+
+            socket.on('subscription_error', (error) => {
+                updateTestResult('subscribe', false);
+                log(`❌ Subscription Error: ${JSON.stringify(error, null, 2)}`, 'error');
+            });
+
+            socket.on('disconnect', (reason) => {
+                updateStatus('disconnected', 'Disconnected');
+                log(`🔌 Disconnected: ${reason}`, 'warning');
+                document.getElementById('connectBtn').disabled = false;
+                document.getElementById('disconnectBtn').disabled = true;
+            });
+        }
+
+        function disconnect() {
+            if (socket) {
+                socket.disconnect();
+                socket = null;
+            }
+            updateStatus('disconnected', 'Disconnected');
+            document.getElementById('connectBtn').disabled = false;
+            document.getElementById('disconnectBtn').disabled = true;
+        }
+
+        // Auto-connect on page load (optional)
+        // window.addEventListener('load', () => {
+        //     connect();
+        // });
+    </script>
+</body>
+</html>
+
