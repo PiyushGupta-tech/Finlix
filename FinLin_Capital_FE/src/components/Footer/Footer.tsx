@@ -1,8 +1,12 @@
+"use client";
+
 import Link from "next/link";
+import ScrollReveal from "@/components/ScrollReveal/ScrollReveal";
 
 const Footer = () => {
   const navigateLinks = [
     { href: "/services", label: "Funding Programs" },
+    { href: "/blog", label: "Blog" },
     { href: "/about", label: "About FinLix" },
     { href: "/user", label: "Trader Log In" },
   ];
@@ -15,6 +19,7 @@ const Footer = () => {
   return (
     <footer className="mt-24 border-t border-white/10 bg-slate-950/95 text-slate-200">
       <div className="mx-auto flex max-w-7xl flex-col gap-12 px-6 py-16 sm:px-12 lg:px-20">
+        <ScrollReveal variant="zoom-in" delay={0}>
         <div className="grid gap-12 lg:grid-cols-4">
           {/* Column 1: Logo and Company Info */}
           <div className="space-y-4">
@@ -67,6 +72,7 @@ const Footer = () => {
             </div>
           </div>
         </div>
+        </ScrollReveal>
       </div>
     </footer>
   );

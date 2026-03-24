@@ -1,17 +1,22 @@
 "use client";
 
+import ScrollReveal from "@/components/ScrollReveal/ScrollReveal";
+
 export default function RulesPage() {
   return (
     <section className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800 py-12 text-white">
       <div className="mx-auto max-w-4xl px-6 lg:px-8">
+        <ScrollReveal variant="zoom-in" delay={0}>
         <header className="mb-12 text-center">
           <h1 className="text-4xl font-black text-emerald-300 sm:text-5xl lg:text-6xl">
             Rules
           </h1>
         </header>
+        </ScrollReveal>
 
         <div className="space-y-12">
           {/* Phase 1 */}
+          <ScrollReveal variant="zoom-in" delay={100}>
           <div className="rounded-3xl border border-white/10 bg-white/5 p-8 shadow-2xl backdrop-blur-sm">
             <h2 className="mb-6 text-2xl font-bold text-emerald-300 sm:text-3xl">
               Phase 1
@@ -51,12 +56,14 @@ export default function RulesPage() {
               </li>
             </ul>
           </div>
+          </ScrollReveal>
 
           <div className="flex items-center justify-center py-4">
             <div className="h-px w-24 bg-emerald-400/50" />
           </div>
 
           {/* Phase 2 */}
+          <ScrollReveal variant="zoom-in" delay={150}>
           <div className="rounded-3xl border border-white/10 bg-white/5 p-8 shadow-2xl backdrop-blur-sm">
             <h2 className="mb-6 text-2xl font-bold text-emerald-300 sm:text-3xl">
               Phase 2
@@ -106,12 +113,14 @@ export default function RulesPage() {
               </li>
             </ul>
           </div>
+          </ScrollReveal>
 
           <div className="flex items-center justify-center py-4">
             <div className="h-px w-24 bg-emerald-400/50" />
           </div>
 
           {/* Funded Account */}
+          <ScrollReveal variant="zoom-in" delay={200}>
           <div className="rounded-3xl border border-white/10 bg-white/5 p-8 shadow-2xl backdrop-blur-sm">
             <h2 className="mb-6 text-2xl font-bold text-emerald-300 sm:text-3xl">
               Funded Account (After Passing Phase 2)
@@ -167,12 +176,14 @@ export default function RulesPage() {
               </ul>
             </div>
           </div>
+          </ScrollReveal>
 
           <div className="flex items-center justify-center py-4">
             <div className="h-px w-24 bg-emerald-400/50" />
           </div>
 
           {/* General Rules */}
+          <ScrollReveal variant="zoom-in" delay={250}>
           <div className="rounded-3xl border border-white/10 bg-white/5 p-8 shadow-2xl backdrop-blur-sm">
             <h2 className="mb-6 text-2xl font-bold text-emerald-300 sm:text-3xl">
               General Rules applied to Phase 1, Phase 2 and Funded Account
@@ -251,6 +262,7 @@ export default function RulesPage() {
               </li>
             </ul>
           </div>
+          </ScrollReveal>
         </div>
       </div>
     </section>

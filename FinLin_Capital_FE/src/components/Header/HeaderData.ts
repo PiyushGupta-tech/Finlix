@@ -2,6 +2,8 @@ interface HEADER_KEYS_INTERFACE {
   HOME: string;
   DASHBOARD: string;
   SERVICES: string;
+  BLOG: string;
+  ABOUT: string;
   CONTACT: string;
   RULES: string;
   START_TRADING: string;
@@ -31,6 +33,8 @@ export const HEADER_KEYS: HEADER_KEYS_INTERFACE = {
   HOME: "home",
   DASHBOARD: "DASHBOARD",
   SERVICES: "services",
+  BLOG: "blog",
+  ABOUT: "about",
   CONTACT: "contact",
   RULES: "rules",
   START_TRADING: "start_trading",
@@ -55,6 +59,8 @@ export const HEADER_VALUES: Readonly<Record<HeaderValues, string>> = {
   [HEADER_KEYS.HOME]: "Home",
   [HEADER_KEYS.DASHBOARD]: "Dashboard",
   [HEADER_KEYS.SERVICES]: "Services",
+  [HEADER_KEYS.BLOG]: "Blog",
+  [HEADER_KEYS.ABOUT]: "About",
   [HEADER_KEYS.CONTACT]: "Contact",
   [HEADER_KEYS.RULES]: "Rules",
   [HEADER_KEYS.START_TRADING]: "Start Trading",
@@ -96,6 +102,8 @@ export const HEADER_PATHS = {
   [HEADER_KEYS.HOME]: "/",
   [HEADER_KEYS.DASHBOARD]: "/user",
   [HEADER_KEYS.SERVICES]: "/services",
+  [HEADER_KEYS.BLOG]: "/blog",
+  [HEADER_KEYS.ABOUT]: "/about",
   [HEADER_KEYS.CONTACT]: "/contact",
   [HEADER_KEYS.RULES]: "/rules",
 };

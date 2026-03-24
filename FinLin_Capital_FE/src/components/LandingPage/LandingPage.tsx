@@ -54,64 +54,63 @@ const LandingPage = () => {
       </div>
 
       {/* Content */}
-      <div className="relative z-10 w-full px-6 py-12 sm:px-12 lg:px-20 lg:py-16">
-        <div className="mx-auto max-w-7xl">
+      <div className="hero-home-section relative z-10 w-full py-12 lg:py-16">
+        <div className="mx-auto w-full max-w-7xl">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             
             {/* Left Section - Marketing Content */}
             <div className="space-y-8">
               {/* Education-First Badge */}
-              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-2 backdrop-blur-sm">
+              <div className="hero-entrance hero-entrance-0 hero-badge inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-2 backdrop-blur-sm cursor-default">
                 <AcademicCapIcon className="h-4 w-4 text-emerald-300" />
                 <span className="text-sm font-semibold text-emerald-300">Education-First Trading Platform</span>
               </div>
 
               {/* Headlines */}
               <div className="space-y-2">
-                <h1 className="text-5xl font-black leading-tight text-white sm:text-6xl lg:text-7xl">
+                <h1 className="hero-entrance hero-entrance-1 text-5xl font-black leading-tight text-white sm:text-6xl lg:text-7xl">
                   Learn Trading.
                 </h1>
-                <h1 className="text-5xl font-black leading-tight text-white sm:text-6xl lg:text-7xl">
+                <h1 className="hero-entrance hero-entrance-2 text-5xl font-black leading-tight text-white sm:text-6xl lg:text-7xl">
                   Trade Smart.
                 </h1>
-                <h1 className="text-5xl font-black leading-tight sm:text-6xl lg:text-7xl">
-                  Get <span className="text-emerald-400">Qualified</span>.
-          </h1>
+                <h1 className="hero-entrance hero-entrance-3 text-5xl font-black leading-tight text-emerald-400 sm:text-6xl lg:text-7xl">
+                  Get Qualified.
+                </h1>
               </div>
 
               {/* Description */}
-              <p className="text-lg leading-relaxed text-slate-300 sm:text-xl max-w-xl">
+              <p className="hero-entrance hero-entrance-4 text-lg leading-relaxed text-slate-300 sm:text-xl max-w-xl">
                 Education-first prop trading platform. Learn professionally, trade in simulated markets, and qualify through consistency.
-          </p>
+              </p>
 
               {/* CTAs */}
-              <div className="flex flex-wrap items-center gap-4 pt-4">
-            <Link
-              href="/services"
-                  className="group inline-flex items-center gap-2 rounded-full bg-emerald-400 px-8 py-4 text-base font-semibold text-slate-900 transition-all hover:bg-emerald-300 hover:scale-105 hover:shadow-lg hover:shadow-emerald-400/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
-            >
-              Start Trading Now
-              <ArrowRightIcon className="h-5 w-5 transition-transform group-hover:translate-x-1" />
-            </Link>
-            
-            <Link
-              href={whatsappCommunityLink}
-              target="_blank"
-              rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 rounded-full border-2 border-white/40 bg-white/10 px-8 py-4 text-base font-semibold text-white backdrop-blur-sm transition-all hover:bg-white/20 hover:border-white/60 hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
-            >
-              JOIN Community
-              <ArrowRightIcon className="h-5 w-5 transition-transform group-hover:translate-x-1" />
-            </Link>
+              <div className="hero-entrance hero-entrance-5 flex flex-wrap items-center gap-4 pt-4">
+                <Link
+                  href="/services"
+                  className="hero-cta-primary group inline-flex items-center gap-2 rounded-full bg-emerald-400 px-8 py-4 text-base font-semibold text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
+                >
+                  Start Trading Now
+                  <ArrowRightIcon className="hero-cta-arrow h-5 w-5" />
+                </Link>
+                <Link
+                  href={whatsappCommunityLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hero-cta-secondary group inline-flex items-center gap-2 rounded-full border-2 border-white/40 bg-white/10 px-8 py-4 text-base font-semibold text-white backdrop-blur-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+                >
+                  JOIN Community
+                  <ArrowRightIcon className="hero-cta-arrow h-5 w-5" />
+                </Link>
               </div>
             </div>
 
             {/* Right Section - Dashboard */}
-            <div className="relative">
-              <div className="rounded-2xl border border-white/10 bg-slate-900/50 backdrop-blur-sm p-6 space-y-6 shadow-2xl">
+            <div className="hero-entrance hero-entrance-6 relative">
+              <div className="hero-dashboard-card rounded-2xl border border-white/10 bg-slate-900/50 backdrop-blur-sm p-6 space-y-6 shadow-2xl">
                 {/* Live P&L Card */}
                 <div className="flex justify-end">
-                  <div className="rounded-xl border border-emerald-400/30 bg-emerald-400/10 p-4 backdrop-blur-sm min-w-[180px]">
+                  <div className="hero-live-pl-card rounded-xl border border-emerald-400/30 bg-emerald-400/10 p-4 backdrop-blur-sm min-w-[180px]">
                     <div className="text-xs font-semibold text-emerald-300/80 mb-1">Live P&L</div>
                     <div className="flex items-center gap-2">
                       <div className="text-2xl font-bold text-emerald-400">

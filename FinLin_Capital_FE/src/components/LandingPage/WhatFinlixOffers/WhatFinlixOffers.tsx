@@ -8,6 +8,7 @@ import {
   TrophyIcon,
   ClockIcon,
 } from "@heroicons/react/24/outline";
+import ScrollReveal from "@/components/ScrollReveal/ScrollReveal";
 
 const WhatFinlixOffers = () => {
   const offerings = [
@@ -72,42 +73,48 @@ const WhatFinlixOffers = () => {
 
       <div className="relative z-10 mx-auto max-w-7xl">
         {/* What Finlix Offers Section */}
+        <ScrollReveal variant="zoom-in" delay={0}>
         <div className="mb-24">
           <h2 className="text-4xl font-bold text-white mb-3">What Finlix Offers</h2>
           <p className="text-lg text-white/80 mb-12">A complete path from beginner to qualified trader</p>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:items-stretch">
             {offerings.map((offering, index) => {
               const Icon = offering.icon;
               return (
+                <ScrollReveal key={index} variant="zoom-in" delay={(index * 100) as 0 | 100 | 200} className="h-full">
                 <div
-                  key={index}
-                  className="rounded-xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm hover:bg-white/10 transition-all"
+                  className="h-full flex flex-col rounded-xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm hover:bg-white/10 transition-all"
                 >
                   <div className="mb-4">
                     <Icon className="h-10 w-10 text-emerald-400" strokeWidth={1.5} />
                   </div>
                   <h3 className="text-xl font-bold text-white mb-2">{offering.title}</h3>
                   <p className="text-sm font-semibold text-emerald-400 mb-3">{offering.subtitle}</p>
-                  <p className="text-sm text-white/70 leading-relaxed">{offering.description}</p>
+                  <p className="text-sm text-white/70 leading-relaxed flex-1">{offering.description}</p>
                 </div>
+                </ScrollReveal>
               );
             })}
           </div>
         </div>
+        </ScrollReveal>
 
         {/* Divider */}
+        <ScrollReveal variant="fade-up" delay={100}>
         <div className="h-px bg-gradient-to-r from-transparent via-white/20 to-transparent mb-24" />
+        </ScrollReveal>
 
         {/* Course Offerings Section */}
+        <ScrollReveal variant="zoom-in" delay={0}>
         <div className="mb-24">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:items-stretch">
             {courses.map((course, index) => {
               const Icon = course.icon;
               return (
+                <ScrollReveal key={index} variant="zoom-in" delay={(index * 100) as 0 | 100} className="h-full">
                 <div
-                  key={index}
-                  className="relative rounded-xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm hover:bg-white/10 transition-all"
+                  className="relative h-full flex flex-col rounded-xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm hover:bg-white/10 transition-all"
                 >
                   {/* Coming Soon Badge */}
                   <div className="absolute top-4 right-4">
@@ -120,25 +127,30 @@ const WhatFinlixOffers = () => {
                     <Icon className="h-10 w-10 text-emerald-400" strokeWidth={1.5} />
                   </div>
                   <h3 className="text-xl font-bold text-white mb-3">{course.title}</h3>
-                  <p className="text-sm text-white/70 leading-relaxed pr-16">{course.description}</p>
+                  <p className="text-sm text-white/70 leading-relaxed pr-16 flex-1">{course.description}</p>
                 </div>
+                </ScrollReveal>
               );
             })}
           </div>
         </div>
+        </ScrollReveal>
 
         {/* Divider */}
+        <ScrollReveal variant="fade-up" delay={100}>
         <div className="h-px bg-gradient-to-r from-transparent via-white/20 to-transparent mb-24" />
+        </ScrollReveal>
 
         {/* What to Expect Section */}
+        <ScrollReveal variant="zoom-in" delay={0}>
         <div>
           <h2 className="text-4xl font-bold text-white mb-3">What to Expect</h2>
           <p className="text-lg text-white/80 mb-12">When our courses launch, you&apos;ll get access to</p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {expectations.map((expectation, index) => (
+              <ScrollReveal key={index} variant="zoom-in" delay={(index % 2 === 0 ? 0 : 100) as 0 | 100}>
               <div
-                key={index}
                 className="flex items-center gap-4 rounded-xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm hover:bg-white/10 transition-all"
               >
                 <div className="flex-shrink-0">
@@ -148,9 +160,11 @@ const WhatFinlixOffers = () => {
                 </div>
                 <p className="text-base font-medium text-white">{expectation}</p>
               </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>
+        </ScrollReveal>
       </div>
     </section>
   );

@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useRef, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useDispatch, useSelector } from "react-redux";
@@ -46,6 +46,13 @@ const Header = () => {
   const dispatch = useDispatch();
   const [logout] = useLogoutMutation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const headerVideoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = headerVideoRef.current;
+    if (!video) return;
+    video.playbackRate = 1.5;
+  }, []);
 
   const { isAuthenticated, user } = useSelector(
     (state: RootState) => state.auth
@@ -56,6 +63,8 @@ const Header = () => {
   const links = buildHeaderEntries(isAdminView && !isReferralView, isReferralView);
   const startTradingLink = links.find((link) => link.isStartTrading);
   const primaryLinks = links.filter((link) => {
+    // Hide Home from nav (logo links to home)
+    if (link.href === "/") return false;
     // Filter out dashboard link if user is not authenticated
     if (!isAuthenticated && link.href === HEADER_PATHS[HEADER_KEYS.DASHBOARD]) {
       return false;
@@ -93,10 +102,27 @@ const Header = () => {
   };
   
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-slate-950/90 backdrop-blur rounded-xl mb-8 mt-2">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:gap-6 sm:px-6 sm:py-5 lg:px-20 lg:py-6">
-        <Link href="/" className="flex items-center gap-2 text-white sm:gap-3">
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-400/20 text-emerald-300 sm:h-10 sm:w-10">
+    <header className="header-bar-effect sticky top-0 z-50 border-b border-white/10 mb-8 mt-2 w-full relative overflow-hidden">
+      {/* Video background: wave runs start to end in container */}
+      <div className="header-bg-video-wrap" aria-hidden>
+        <video
+          ref={headerVideoRef}
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="header-bg-video"
+          aria-hidden
+        >
+          <source src="/videos/header-background.mp4" type="video/mp4" />
+        </video>
+      </div>
+      {/* Overlay: lighter in middle so wave and color show; darker at edges so wave reads start→end */}
+      <div className="header-bg-overlay absolute inset-0" aria-hidden />
+      {/* Inner container: same max-width as page content so logo/nav align */}
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 sm:gap-6 sm:py-5 lg:px-20 lg:py-6">
+        <Link href="/" className="header-logo-link flex items-center gap-2 text-white sm:gap-3">
+          <span className="header-logo-circle flex h-8 w-8 items-center justify-center rounded-full bg-emerald-400/20 text-emerald-300 sm:h-10 sm:w-10">
             FC
           </span>
           <div className="leading-tight">
@@ -126,7 +152,7 @@ const Header = () => {
           {!isAuthenticated && (
             <div
               onClick={() => dispatch(showLoginDialogBox())}
-              className="cursor-pointer text-sm font-semibold text-slate-200 transition hover:text-white "
+              className="cursor-pointer text-sm font-semibold text-slate-200 transition-colors duration-200 hover:text-white"
             >
               Log In
             </div>
@@ -158,7 +184,7 @@ const Header = () => {
       {/* Mobile Dropdown Menu */}
       {isMobileMenuOpen && (
         <div className="lg:hidden border-t border-white/10 bg-slate-950/95 backdrop-blur">
-          <nav className="mx-auto max-w-7xl px-4 py-3 sm:px-6 sm:py-4">
+          <nav className="w-full py-3 sm:py-4">
             <div className="space-y-1">
               {/* Navigation Links */}
               {primaryLinks.map(({ key, label, href }) => (
@@ -259,7 +285,7 @@ function buildHeaderEntries(isAdmin: boolean, isReferral: boolean): HeaderEntry[
 
 function resolveNavClassName(targetPath: string, currentPath: string) {
   const baseClasses =
-    "relative transition duration-200 hover:text-white after:absolute after:-bottom-2 after:left-0 after:h-0.5 after:w-0 after:bg-emerald-300 after:transition-all after:duration-300 hover:after:w-full";
+    "relative inline-block py-1 transition-colors duration-200 hover:text-white after:absolute after:-bottom-0.5 after:left-0 after:h-0.5 after:w-0 after:bg-emerald-300 after:transition-[width] after:duration-300 hover:after:w-full";
 
   if (targetPath === currentPath) {
     return `${baseClasses} text-white after:w-full`;

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ArrowRightIcon } from "@heroicons/react/20/solid";
+import ScrollReveal from "@/components/ScrollReveal/ScrollReveal";
 
 import TempCards from "./TempCards";
 
@@ -80,6 +81,7 @@ export default function ServicesPage() {
           </div>
         </div> */}
 
+        <ScrollReveal variant="zoom-in" delay={0}>
         <div className="mt-12 rounded-3xl border border-white/10 bg-white/5 p-6 shadow-xl backdrop-blur-sm sm:p-10">
           <div className="flex flex-wrap items-center justify-between gap-4 text-white">
             <div>
@@ -103,6 +105,7 @@ export default function ServicesPage() {
             <TempCards />
           </div>
         </div>
+        </ScrollReveal>
       </div>
     </section>
   );
